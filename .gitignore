@@ -1,0 +1,11 @@
+/build/
+/dist/
+/nbproject/private/
+/*.class
+*.log
+
+# Librerías
+/WEB-INF/lib/*.jar
+
+# Tomcat
+/apache-tomcat/
