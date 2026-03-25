@@ -34,39 +34,66 @@ public class EmailListServlet extends HttpServlet {
 
         String url = "/index.html";
 
-        //get current action
+        // Get current action
         String action = request.getParameter("action");
         if (action == null) {
             action = "join"; //default action
         }
 
-        // perform action and set URL to appropiate page
+        // Perform action and set URL to appropiate page
         if (action.equals("join")) {
             url = "/index.html";
+        } else if (action.equals("eliminar")) { // Pide confirmación para eliminar el usuario
+            // Obtenemos el email del usuario a eliminar
+            String email = request.getParameter("email");
+
+            // Pasamos a la página confirmar-eliminación el email a eliminar
+            request.setAttribute("email", email);
+
+            url = "/confirmar-eliminacion.jsp";
+        } else if (action.equals("aceptar-eliminacion")) { //efectua la eliminación del usuario
+            String email = request.getParameter("email");
+
+            int result = UserDB.delete(email);
+
+            if (result > 0) {
+                // Volvemos a realizar una consulta para actualizar la lista de usuarios
+                List<User> users = UserDB.getAllUsers();
+
+                // Establecemos el valor del atributo users con la lista obtenida d
+                // Usuarios
+                request.setAttribute("users", users);
+
+                url = "/listado-de-usuarios.jsp";
+            } else {
+                request.setAttribute("mensaje", "Hubo un problema al querer eliminar el usuario de la base de datos");
+                request.setAttribute("error", murach.data.Error.descripcion);
+                url = "/error.jsp";
+            }
         } else if (action.equals("listado")) {
-            //declaramos un objeto de tipo ArrayList
+            // Declaramos un objeto de tipo ArrayList
             List<User> users = UserDB.getAllUsers();
 
-            //establecemos el valor del atributo users con la lista obtenida d
-            //usuarios
+            // Establecemos el valor del atributo users con la lista obtenida d
+            // Usuarios
             request.setAttribute("users", users);
 
-            // especificamos la página a mostrar
+            // Especificamos la página a mostrar
             url = "/listado-de-usuarios.jsp";
         } else if (action.equals("add")) {
-            //getParameters from the request
-            request.setCharacterEncoding("UTF-8");
-            response.setCharacterEncoding("UTF-8");
+            // GetParameters from the request
+            request.setCharacterEncoding("utf-8");
+            response.setCharacterEncoding("utf-8");
             String firstName = request.getParameter("firstName");
             String lastName = request.getParameter("lastName");
             String email = request.getParameter("email");
 
             System.out.println(lastName);
-            // store data in User object and save User Object in database
+            // Store data in User object and save User Object in database
             User user = new User(firstName, lastName, email);
             int result = UserDB.insert(user);
 
-            //si resultado es mayor que 0 entonces se realizó con éxito la operación
+            // Si resultado es mayor que 0 entonces se realizó con éxito la operación
             if (result > 0) {
                 request.setAttribute("mensaje", "El usuario fue dado de alta en la bd");
                 request.setAttribute("user", user);
@@ -78,7 +105,7 @@ public class EmailListServlet extends HttpServlet {
             }
         }
 
-        //forward request and response objects to specified URL
+        // Forward request and response objects to specified URL
         getServletContext()
                 .getRequestDispatcher(url)
                 .forward(request, response);

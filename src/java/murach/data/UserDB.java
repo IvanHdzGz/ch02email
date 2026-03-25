@@ -65,29 +65,29 @@ public class UserDB {
         // Obtiene una instancia del ConnectionPool para gestionar las conexiones a la base de datos
         ConnectionPool pool = ConnectionPool.getInstance();
 
-        // obtiene una conexión del pool
+        // Obtiene una conexión del pool
         Connection connection = pool.getConnection();
 
         PreparedStatement ps = null;
         ResultSet rs = null;
 
-        //consulta para obtener todos los usuarios
+        // Consulta para obtener todos los usuarios
         String query = "SELECT * FROM user";
 
         try {
-            //prepara la declaración SQL
+            // Prepara la declaración SQL
             ps = connection.prepareStatement(query);
 
-            //ejecuta la consulta
+            // Ejecuta la consulta
             rs = ps.executeQuery();
 
-            //Colección para almacenar la lista de usuarios
+            // Colección para almacenar la lista de usuarios
             ArrayList<User> users = new ArrayList<>();
 
-            //creamos un objeto de tipo user
+            // Creamos un objeto de tipo user
             User user = null;
 
-            //se recorre la lista de elementos encontrados en la bd
+            // Se recorre la lista de elementos encontrados en la bd
             while (rs.next()) {
                 user = new User();
                 user.setFirstName(rs.getString("FirstName"));
@@ -107,5 +107,30 @@ public class UserDB {
             DBUtil.closePreparedStatement(ps);
             pool.freeConnection(connection);
         }
-    }//fin del método getAllUsers
+    }// Fin del método getAllUsers
+    
+    /**
+     * 
+     */
+    public static int delete(String email) {
+        ConnectionPool pool = ConnectionPool.getInstance();
+        Connection connection = pool.getConnection();
+        PreparedStatement ps = null;
+        
+        String query = "DELETE FROM user " + "WHERE Email = ?";
+        
+        try {
+            ps = connection.prepareCall(query);
+            ps.setString(1, email);
+            
+            return ps.executeUpdate();
+        } catch (SQLException e) {
+            System.out.println(e);
+            Error.descripcion = e.getMessage();
+            return 0;
+        } finally {
+            DBUtil.closePreparedStatement(ps);
+            pool.freeConnection(connection);
+        }
+    }
 }

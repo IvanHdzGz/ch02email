@@ -21,8 +21,14 @@
     <body>
         <div class="container mt-5">
             <div class="row">
-                <div class="col">
+                <div class="col-lg-6">
                     <h1>Elementos de la lista</h1>
+                </div>
+                <div class="col-lg-6 text-end">
+                    <a href="emailList?action=join" class="btn btn-info" role="button">Nuevo Usuario</a></td>
+                </div>
+                <div class="col">
+
                     <hr>
                     <table class="table table-striped">
                         <thead>
@@ -34,15 +40,15 @@
                             </tr>
                         </thead>
                         <tbody>
-                        <c:forEach var="user" items="${users}">
-                            <tr>
-                                <td>${user.email}</td>
-                                <td>${user.firstName}</td>
-                                <td>${user.lastName}</td>
-                                <td><a href="emailList?action=modificar&email=${user.email}" class="btn btn-info" role="button">Modificar</a></td>
-                                <td><a href="emailList?action=eliminar&email=${user.email}" class="btn btn-danger" role="button">Eliminar</a></td>
-                            </tr>    
-                        </c:forEach>
+                            <c:forEach var="user" items="${users}">
+                                <tr>
+                                    <td>${user.email}</td>
+                                    <td>${user.firstName}</td>
+                                    <td>${user.lastName}</td>
+                                    <td><a href="emailList?action=modificar&email=${user.email}" class="btn btn-info" role="button">Modificar</a></td>
+                                    <td><a href="emailList?action=eliminar&email=${user.email}" class="btn btn-danger" role="button">Eliminar</a></td>
+                                </tr>    
+                            </c:forEach>
                         </tbody>    
                     </table>
                 </div>
