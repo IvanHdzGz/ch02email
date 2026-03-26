@@ -12,15 +12,15 @@
         <title>Murach's Java Servlets and JSP</title>
         <!-- Latest compiled and minified CSS -->
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
-
+|
         <!-- Latest compiled JavaScript -->
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
     </head>
     <body>
-        <div class='container'>
+        <div class='container mt-5'>
             <div class='row'>
                 <div class='col'>
-                    <h1 class='container'>Thanks for joining our email list</h1>                    
+                    <h1>Thanks for joining our email list</h1>                    
                 </div>
             </div>
         </div>
@@ -29,7 +29,7 @@
             <div class='row'>
                 <div class='col'>
                     <p>Here is the information that you entered:</p>
-
+                    <hr>
                     <label>Email:</label>
                     <span>${user.email}</span><br>
                     <label>Fist Name:</label>
@@ -48,5 +48,6 @@
                 </div>
             </div>
         </div>
+
     </body>
 </html>
