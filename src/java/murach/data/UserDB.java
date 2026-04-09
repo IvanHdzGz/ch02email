@@ -56,7 +56,7 @@ public class UserDB {
             DBUtil.closePreparedStatement(ps);
             pool.freeConnection(connection);
         }
-    } // Fin del método
+    }//fin del método
 
     /**
      * Retorna la lista de usuarios dados de alta en la bd
@@ -67,46 +67,44 @@ public class UserDB {
         // Obtiene una instancia del ConnectionPool para gestionar las conexiones a la base de datos
         ConnectionPool pool = ConnectionPool.getInstance();
 
-        // Obtiene una conexión del pool
+        // obtiene una conexión del pool
         Connection connection = pool.getConnection();
 
         PreparedStatement ps = null;
         ResultSet rs = null;
 
-        // Consulta para obtener todos los usuarios
+        //consulta para obtener todos los usuarios
         String query = "SELECT * FROM user, rol WHERE user.Id = rol.Id";
 
         try {
-            // Prepara la declaración SQL
+            //prepara la declaración SQL
             ps = connection.prepareStatement(query);
 
-            // Ejecuta la consulta
+            //ejecuta la consulta
             rs = ps.executeQuery();
 
-            // Colección para almacenar la lista de usuarios
+            //Colección para almacenar la lista de usuarios
             ArrayList<User> users = new ArrayList<>();
 
-            // Creamos un objeto de tipo user
+            //creamos un objeto de tipo user
             User user = null;
-            
-            // Creamos un objeto de tipo Rol
+
+            // creamos un objeto de tipo Rol
             Rol rol = null;
 
-            // Se recorre la lista de elementos encontrados en la bd
+            //se recorre la lista de elementos encontrados en la bd
             while (rs.next()) {
                 user = new User();
                 user.setFirstName(rs.getString("FirstName"));
                 user.setLastName(rs.getString("LastName"));
                 user.setEmail(rs.getString("Email"));
 
-                // Creamos la instanciación para el objeto rol.
+                // creamos la instanciación para el objeto rol.
                 rol = new Rol(rs.getInt("Id"), rs.getString("Nombre"), rs.getString("Descripcion"));
-                
+
                 user.setRol(rol);
-                
-                users.add(user); //se agrega el eleme
-                
-                users.add(user); // Se agrega el elemento a la colección.
+
+                users.add(user); //se agrega el elemento a la colección.
             }
 
             return users;
@@ -119,7 +117,7 @@ public class UserDB {
             DBUtil.closePreparedStatement(ps);
             pool.freeConnection(connection);
         }
-    } // Fin del método getAllUsers
+    }//fin del método getAllUsers
 
     /**
      * Elimina un usuario de la base de datos
@@ -147,7 +145,7 @@ public class UserDB {
             DBUtil.closePreparedStatement(ps);
             pool.freeConnection(connection);
         }
-    } // Fin del método
+    }// fin del método
 
     /**
      * Modifica los datos de un usuario existente
@@ -162,13 +160,15 @@ public class UserDB {
 
         String query = "UPDATE user SET "
                 + "FirstName = ?, "
-                + "LastName = ? "
+                + "LastName = ?, "
+                + "Id = ? "
                 + "WHERE Email = ?";
         try {
             ps = connection.prepareStatement(query);
             ps.setString(1, user.getFirstName());
             ps.setString(2, user.getLastName());
-            ps.setString(3, user.getEmail());
+            ps.setInt(3, user.getRol().getId());
+            ps.setString(4, user.getEmail());
 
             return ps.executeUpdate();
         } catch (SQLException e) {
@@ -179,7 +179,7 @@ public class UserDB {
             DBUtil.closePreparedStatement(ps);
             pool.freeConnection(connection);
         }
-    } // Fin del método
+    }//fin del método
 
     /**
      * retorna los datos de un usuario que concuerde con el email especificado
@@ -193,20 +193,33 @@ public class UserDB {
         PreparedStatement ps = null;
         ResultSet rs = null;
 
-        String query = "SELECT * FROM user "
-                + "WHERE Email = ?";
+        String query = "SELECT * FROM user, rol "
+                + "WHERE Email = ? and user.Id = rol.Id";
         try {
             ps = connection.prepareStatement(query);
             ps.setString(1, email);
             rs = ps.executeQuery();
+
             User user = null;
+
+            Rol rol = null;
+
             if (rs.next()) {
                 user = new User();
                 user.setFirstName(rs.getString("FirstName"));
                 user.setLastName(rs.getString("LastName"));
                 user.setEmail(rs.getString("Email"));
+
+                // creamos la instanciación para el objeto rol
+                rol = new Rol(rs.getInt("Id"), rs.getString("Nombre"), rs.getString("Descripcion"));
+
+                // asignamos el objeto rol al campo rol de user
+                user.setRol(rol);
+
             }
+
             return user;
+
         } catch (SQLException e) {
             System.out.println(e);
             Error.descripcion = e.getMessage();

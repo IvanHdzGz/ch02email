@@ -59,8 +59,14 @@ public class EmailListServlet extends HttpServlet {
             // Creamos un objeto de tipo user y buscamos sus datos en la bd
             User user = UserDB.findUserById(email);
 
+            // Creamos una lista para mandar todos los roles
+            List<Rol> roles = RolDB.getAllRols();
+
             // Establecemos el atributo user para mostrar sus datos en la página
             request.setAttribute("user", user);
+
+            // Enviamos la lista de roles
+            request.setAttribute("roles", roles);
 
             url = "/editar.jsp";
         } else if (action.equals("editar-usuario")) { // se almacenan los cambios en la bd
@@ -68,8 +74,13 @@ public class EmailListServlet extends HttpServlet {
             String lastName = request.getParameter("lastName");
             String email = request.getParameter("email");
 
-            // sStore data in User object and save User Object in database
-            User user = new User(firstName, lastName, email);
+            int id = Integer.parseInt(request.getParameter("miRol")); //obtiene el Id. del rol
+
+            // Obtenemos un objeto de tipo rol con el id. del rol obtenido anteriormente
+            Rol rol = RolDB.findRolById(id);
+
+            // Store data in User object and save User Object in database
+            User user = new User(firstName, lastName, email, rol);
             int result = UserDB.update(user);
 
             // Si resultado es mayor que 0 entonces se realizó con éxito la operación
@@ -128,7 +139,7 @@ public class EmailListServlet extends HttpServlet {
             // Obtenemos un objeto de tipo rol con el id. del rol obtenido anteriormente
             Rol rol = RolDB.findRolById(id);
 
-            // store data in User object and save User Object in database
+            // Store data in User object and save User Object in database
             User user = new User(firstName, lastName, email, rol);
             int result = UserDB.insert(user);
 
