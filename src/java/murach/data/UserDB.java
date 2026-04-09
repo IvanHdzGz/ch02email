@@ -8,6 +8,7 @@ import murach.business.User;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
+import murach.business.Rol;
 
 /**
  *
@@ -73,7 +74,7 @@ public class UserDB {
         ResultSet rs = null;
 
         // Consulta para obtener todos los usuarios
-        String query = "SELECT * FROM user";
+        String query = "SELECT * FROM user, rol WHERE user.Id = rol.Id";
 
         try {
             // Prepara la declaración SQL
@@ -87,6 +88,9 @@ public class UserDB {
 
             // Creamos un objeto de tipo user
             User user = null;
+            
+            // Creamos un objeto de tipo Rol
+            Rol rol = null;
 
             // Se recorre la lista de elementos encontrados en la bd
             while (rs.next()) {
@@ -95,6 +99,13 @@ public class UserDB {
                 user.setLastName(rs.getString("LastName"));
                 user.setEmail(rs.getString("Email"));
 
+                // Creamos la instanciación para el objeto rol.
+                rol = new Rol(rs.getInt("Id"), rs.getString("Nombre"), rs.getString("Descripcion"));
+                
+                user.setRol(rol);
+                
+                users.add(user); //se agrega el eleme
+                
                 users.add(user); // Se agrega el elemento a la colección.
             }
 
